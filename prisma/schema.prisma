@@ -3,24 +3,27 @@ generator client {
   output   = "../generated/prisma"
 }
 
+//käytetään Sqlite tietokantaa
 datasource db {
   provider = "sqlite"
 }
 
-model Table {
-  id          Int @id @default(autoincrement())
-  tableNumber Int @unique
-  seats       Int
+//Pöytien tietomalli
+model Table { 
+  id          Int @id @default(autoincrement()) //automaattisesti luotu ID
+  tableNumber Int @unique //yksilöllinen pöytänumero
+  seats       Int //pöytään mahtuvien henkilöiden määrä
 
   reservations Reservation[]
 }
 
+//varauksen tietomalli
 model Reservation {
-  id              Int      @id @default(autoincrement())
-  customerName    String
-  reservationDate DateTime
-  partySize       Int
+  id              Int      @id @default(autoincrement()) //automaattisesti luotu ID
+  customerName    String //Varaajan nimi
+  reservationDate DateTime //Varauksen päivämäätä
+  partySize       Int //Seurueen koko
 
-  tableId Int
+  tableId Int //Pöydän ID, johon varaus tehdään
   table   Table @relation(fields: [tableId], references: [id])
 }
